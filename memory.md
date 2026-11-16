@@ -1,6 +1,9 @@
 # Project Memory — Lembaga Wakaf Syafa'aturrasul (LWS)
 
-Terakhir diperbarui: 6 November 2026 (Asia/Jakarta).
+Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
+
+> [!info] Konteks untuk melanjutkan project
+> Mulai dari [[LWS - Mulai di Sini]] dan [[LWS - Status Terkini]]. Dokumen ini adalah riwayat; detail lama yang bertentangan tidak menggantikan kode dan keputusan terbaru.
 
 ## 📌 Overview
 
@@ -662,3 +665,20 @@ npm run build
 - Hosting masih memakai bundel app-OzkdE6kL.js dan formatter lama saat diperiksa; perbaikan lokal belum dideploy.
 - Penyebab intermiten Page Expired hosting belum terkonfirmasi. Tidak mengubah APP_KEY, cookie, masa sesi, atau menonaktifkan CSRF. Konfigurasi lokal default database session/lifetime 120 menit; halaman dibiarkan lebih lama dapat mengalami expiry normal. Perlu waktu kejadian/Network 419 atau log hosting untuk memastikan gangguan yang terjadi lebih cepat.
 - Pemeriksaan browser lokal belum dapat dilakukan: `http://localhost` tidak tersedia (connection refused).
+
+
+### 8 November 2026 — Pusat konteks Obsidian
+
+- Vault memakai folder project yang sama; skill Obsidian tersedia dan CLI sudah berhasil membaca vault.
+- Lima catatan saling terhubung dibuat: Mulai di Sini, Status Terkini, Peta Project, Keputusan Project, Pengujian dan Deploy.
+- AGENTS.md mengarahkan agent membaca konteks awal dan memperbarui status setelah perubahan berarti.
+- Catatan terbaru menegaskan 419 hosting belum selesai; status deploy formatter belum dikonfirmasi. Tidak ada perubahan kode aplikasi/deploy dalam pekerjaan dokumentasi ini.
+
+
+### 16 November 2026 — Form Wakaf menuju pembayaran SPA dan penanganan 419
+
+- DonationFlow kini menyimpan draft di sesi dan redirect SPA ke halaman pembayaran UUID; edit data pada halaman tersendiri, hasil sukses bertahan saat refresh. Homepage memakai slot dan tidak memanggil ulang komponen yang sama.
+- Nama/telepon deferred mengurangi request saat mengetik; nominal formatter tetap dipakai. Data canonical dan lock pada submit mencegah manipulasi nominal tahap pembayaran dan kirim ganda.
+- Endpoint GET sesi no-store serta wrapper fetch DonationFlow mengatasi token stale dengan satu kali refresh-token/retry hanya saat 419, tanpa CSRF exception atau perubahan APP_KEY.
+- Tambah warning diagnostik 419 yang tidak mencatat nilai cookie/token/data donatur.
+- Hosting saat diperiksa merespons request Livewire kosong 200; penyebab 419 intermiten belum terbukti. Status belum deploy. Detail terkini: [[LWS - Status Terkini]].

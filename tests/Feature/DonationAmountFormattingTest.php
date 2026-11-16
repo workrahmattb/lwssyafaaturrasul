@@ -32,6 +32,6 @@ class DonationAmountFormattingTest extends TestCase
             ->assertSet('amount', '1500000')
             ->assertSeeHtml('x-effect="window.formatRupiahInput($el, $wire.amount)"')
             ->call('goToStep2')->assertHasNoErrors()->assertSet('step', 2)
-            ->call('backToStep1')->assertSet('step', 1)->assertSet('amount', '1500000');
+            ->assertRedirect();
     }
 }

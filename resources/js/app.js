@@ -1,4 +1,5 @@
 import './bootstrap';
+import { installWakafSessionRecovery } from './wakaf-session';
 import { formatRupiahInput } from './rupiah-input';
 
 import { Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
@@ -403,4 +404,5 @@ window.initCategoryChart = function (el, labels, amounts, colors) {
 // instead of @livewireScripts so Livewire loads only once via Vite.
 // Must run AFTER the global init*Chart helpers above are defined, because
 // Alpine evaluates x-init expressions while initializing the DOM.
+installWakafSessionRecovery();
 Livewire.start();

@@ -1,3 +1,23 @@
+# Project continuity — LWS
+
+Before working in this repository, read `LWS - Mulai di Sini.md` and
+`LWS - Status Terkini.md`, then the relevant entries in `LWS - Peta Project.md`
+and `LWS - Keputusan Project.md`. Use `memory.md` for historical detail rather
+than treating every old statement as current. Follow the Laravel Boost rules below.
+
+- Check the current code and `git status` before edits. Current user instructions
+  and actual code take precedence over stale notes; surface material discrepancies.
+- Continue from the recorded state. Do not ask the user to repeat context already
+  documented, or restart completed work unless new evidence requires it.
+- After meaningful implementation work, update the affected existing project notes
+  and `LWS - Status Terkini.md`: what changed, verification actually performed,
+  remaining issues, and the concrete next step. Keep `memory.md` as history.
+- Separate local implementation, tests, and production deployment status. Never
+  infer that a local fix has been deployed, or that the hosting 419 issue is resolved.
+- Do not record secrets, tokens, cookies, credentials or personal donor data.
+- Do not create new documentation files unless the user requests them. Updating
+  these existing continuity notes is part of maintaining this requested workflow.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

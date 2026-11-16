@@ -1,4 +1,7 @@
-<div class="text-slate-800">
+<div class="text-slate-800" data-wakaf-flow data-wakaf-session-url="{{ route('wakaf.session', absolute: false) }}">
+    @if(session()->has('wakaf_notice'))
+        <p role="status" class="p-4 bg-amber-50 text-amber-800">{{ session('wakaf_notice') }}</p>
+    @endif
     @if($step === 1)
     {{-- Step 1: Donation Form --}}
     <div class="p-4 sm:p-8 space-y-4 sm:space-y-6">
@@ -55,7 +58,7 @@
             <label class="block text-sm font-semibold text-slate-600 mb-3">Nama Donatur</label>
             <input
                 type="text"
-                wire:model.live="donatur_name"
+                wire:model="donatur_name"
                 placeholder="Nama Lengkap"
                 class="w-full p-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-0 placeholder-slate-400 transition"
                 :disabled="{{ $is_anonymous ? 'true' : 'false' }}"
@@ -70,7 +73,7 @@
                 type="text"
                 inputmode="numeric"
                 pattern="[0-9]*"
-                wire:model.live="phone"
+                wire:model="phone"
                 @keydown="if (!/[0-9]/.test($event.key) && !['Backspace', 'ArrowLeft', 'ArrowRight', 'Tab'].includes($event.key)) { $event.preventDefault(); }"
                 @input="$event.target.value = $event.target.value.replace(/[^0-9]/g, '')"
                 placeholder="Silahkan masukkan nomor WA"
@@ -466,10 +469,10 @@
 
         {{-- Action Buttons --}}
         <div class="space-y-3 pt-4">
-            <a href="{{ route('donation') }}" class="block w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl font-bold shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-200 text-center">
+            <a href="{{ route('donation') }}" wire:navigate class="block w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl font-bold shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-200 text-center">
                 Donasi Lagi
             </a>
-            <a href="/" class="block w-full py-4 bg-white text-slate-600 rounded-2xl font-bold border-2 border-slate-200 hover:border-emerald-300 transition text-center">
+            <a href="{{ route('donation') }}" wire:navigate class="block w-full py-4 bg-white text-slate-600 rounded-2xl font-bold border-2 border-slate-200 hover:border-emerald-300 transition text-center">
                 ← Kembali ke Beranda
             </a>
         </div>

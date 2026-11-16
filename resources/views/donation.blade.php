@@ -72,7 +72,7 @@
                     <h3 class="text-xl font-bold text-white text-center">Salurkan Wakaf Anda</h3>
                     <p class="text-emerald-100 text-sm text-center mt-1">Setiap kontribusi membawa kebaikan</p>
                 </div>
-                <livewire:donation-flow />
+                {{ $slot }}
             </div>
         </div>
     </section>

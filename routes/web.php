@@ -54,3 +54,7 @@ Route::get('/admin/penyaluran', \App\Livewire\Admin\DisbursementManager::class)
 Route::get('/laporan', \App\Livewire\PublicDashboard::class)->name('reports.dashboard');
 Route::get('/laporan/data/{section}', \App\Livewire\PublicReportTable::class)
     ->whereIn('section', ['penyaluran', 'unit-usaha', 'donasi-umum'])->name('reports.table');
+
+Route::get('/wakaf/sesi', \App\Http\Controllers\WakafSessionController::class)->middleware('throttle:60,1')->name('wakaf.session');
+Route::get('/wakaf/pembayaran/{draft}', DonationFlow::class)->whereUuid('draft')->name('wakaf.payment');
+Route::get('/wakaf/ubah/{draft}', DonationFlow::class)->whereUuid('draft')->name('wakaf.edit');
