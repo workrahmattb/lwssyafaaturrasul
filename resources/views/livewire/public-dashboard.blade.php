@@ -3,11 +3,6 @@
         <a href="{{ route('donation') }}" wire:navigate class="text-sm font-semibold text-emerald-700">← Kembali ke Beranda</a>
         <h1 class="text-2xl sm:text-3xl font-black text-emerald-800 mt-4">Dashboard Laporan LWS</h1>
         <p class="text-slate-500 mt-2">Transparansi penerimaan dan penyaluran dana LWS</p>
-        <nav aria-label="Laporan" class="flex flex-wrap gap-3 mt-5">
-            @foreach(['penyaluran' => 'Penyaluran', 'unit-usaha' => 'Unit Usaha', 'donasi-umum' => 'Wakaf'] as $section => $label)
-                <a href="{{ route('reports.table', ['section' => $section]) }}" wire:navigate class="px-4 py-3 bg-emerald-600 text-white font-semibold rounded-xl">Lihat {{ $label }}</a>
-            @endforeach
-        </nav>
     </header>
             {{-- Statistics Cards --}}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -350,7 +345,8 @@
                         <p class="text-sm text-amber-700 mt-4">Penyaluran sebesar {{ formatRupiah($undatedDisbursementAmount) }} belum memiliki tanggal dan belum masuk grafik tahunan. Data tersebut belum termasuk grafik tahunan.</p>
                     @endif
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                <h4 class="text-lg font-bold text-emerald-800 mt-6">Penyaluran Dana Wakaf yang Terkumpul</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
                     @foreach($disbursementLabels as $index => $label)
                         <div class="rounded-xl bg-slate-50 p-4">
                             <p class="text-sm text-slate-500">{{ $label }}</p>
@@ -360,4 +356,9 @@
                 </div>
             </div>
 
+    <nav aria-label="Laporan" class="flex flex-wrap gap-3">
+        @foreach(['penyaluran' => 'Penyaluran', 'unit-usaha' => 'Unit Usaha', 'donasi-umum' => 'Wakaf'] as $section => $label)
+            <a href="{{ route('reports.table', ['section' => $section]) }}" wire:navigate class="px-4 py-3 bg-emerald-600 text-white font-semibold rounded-xl">Lihat {{ $label }}</a>
+        @endforeach
+    </nav>
 </div>

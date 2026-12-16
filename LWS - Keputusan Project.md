@@ -11,7 +11,7 @@ updated: 2026-11-24
 
 - Kampanye menjadi **Donasi** pada teks pengguna. Nama model/tabel/URL Campaign tidak diganti.
 - **Donasi Umum** menjadi **Wakaf** hanya pada frontend publik. Admin masih memakai Donasi Umum.
-- Tombol dashboard publik: **Lihat Penyaluran**, **Lihat Unit Usaha**, **Lihat Wakaf**; tanpa kata Tabel.
+- Tombol dashboard publik: **Lihat Penyaluran**, **Lihat Unit Usaha**, **Lihat Wakaf**; tanpa kata Tabel. Ketiga tombol navigasi ini diletakkan paling bawah dashboard publik setelah seluruh grafik dan laporan (16 Desember 2026).
 - Teks “Informasi publik · Hanya untuk dilihat” dan penjelasan approved/anonim sudah dihapus dari UI, tetapi perlindungan datanya tetap berlaku.
 
 ## Publik dan privasi

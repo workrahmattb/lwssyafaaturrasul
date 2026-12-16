@@ -99,3 +99,16 @@ updated: 2026-12-16
 - Ditambahkan panduan push/pull konkret pada [[LWS - Pengujian dan Deploy]]: review/stage aset build lengkap, commit/push main, fetch/review seluruh rentang commit di hosting, backup privat, maintenance, pull --ff-only, pemeriksaan migration, optimize/up dan smoke check.
 - Pemeriksaan Git lokal memastikan tidak ada perubahan migration/dependency untuk update grafik; aset public/build dilacak, .env dan graphify-out diabaikan. Hosting yang tertinggal dapat menerima migration dari commit lain, sehingga seluruh selisih tetap harus ditinjau.
 - Agent tidak menjalankan commit, push, pull hosting atau deploy. Langkah berikut: pengguna mengikuti panduan, berhenti saat error, lalu mengonfirmasi hasil hosting.
+
+
+## 16 Desember 2026 — Posisi tombol laporan publik
+
+- Sesuai permintaan pengguna, navigasi Lihat Penyaluran / Lihat Unit Usaha / Lihat Wakaf dipindahkan dari header ke paling bawah dashboard publik, setelah seluruh grafik dan ringkasan penyaluran. Label, route, wire:navigate dan urutan tombol tetap. Link kontekstual Lihat Penyaluran pada bagian penyaluran tetap ada.
+- Perubahan hanya posisi markup; tidak mengubah perhitungan atau database. Pemeriksaan diff dan kompilasi view berhasil. Belum diverifikasi ulang di browser atau dideploy.
+- Langkah berikut: sertakan perubahan Blade dan catatan ini dalam commit/deploy berikutnya.
+
+
+## 16 Desember 2026 — Judul ringkasan penyaluran
+
+- Ditambahkan teks “Penyaluran Dana Wakaf yang Terkumpul” tepat di atas tiga box kategori penyaluran pada dashboard publik, sesuai permintaan pengguna. Perubahan hanya copy/layout; nilai dan sumber data tetap.
+- Kompilasi view dan git diff --check berhasil; belum dideploy. Langkah berikut: sertakan perubahan pada update hosting berikutnya.
