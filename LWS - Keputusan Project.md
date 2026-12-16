@@ -1,7 +1,7 @@
 ---
 title: LWS — Keputusan Project
 tags: [lws, decisions]
-updated: 2026-11-16
+updated: 2026-11-24
 ---
 # Keputusan Project
 
@@ -39,3 +39,11 @@ Catatan bukan otoritas yang mengalahkan kode atau instruksi pengguna. Catat kepu
 - Sesuai permintaan 16 November, pembayaran/upload berpindah dari homepage ke halaman tersendiri, tetap navigasi SPA Livewire.
 - Data draft berada di server/sesi; URL tidak memuat nama, telepon, atau nominal. Refresh pembayaran didukung selama sesi draft masih tersedia.
 - Perbaikan 419 tidak mematikan CSRF atau mengubah APP_KEY/lifetime; hanya memperbarui token dan retry satu kali khusus request form yang ditolak 419.
+
+
+## Fakta operasional yang dikoreksi saat audit 24 November
+
+- Email sekarang sinkron: kedua Mailable tidak implements ShouldQueue; jangan mengubah kode menjadi antrean hanya agar cocok dengan catatan lama.
+- Seeders mengandung data contoh dan seeder admin dapat mengubah credential akun contoh; tidak dijalankan saat update production.
+- Struktur database pada notes adalah hasil pembacaan migration, bukan pengakuan bahwa hosting sudah menerapkan semua migration.
+- Hasil test dicatat bersama tanggal dan cakupan; pemeriksaan dokumentasi bukan bukti semua test aplikasi lulus hari ini.

@@ -1,11 +1,12 @@
 import './bootstrap';
 import { installWakafSessionRecovery } from './wakaf-session';
 import { formatRupiahInput } from './rupiah-input';
+import { chartValues } from './chart-values';
 
 import { Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm';
 import { Chart, registerables } from 'chart.js';
 
-Chart.register(...registerables);
+Chart.register(...registerables, chartValues);
 
 window.Livewire = Livewire;
 window.formatRupiahInput = formatRupiahInput;

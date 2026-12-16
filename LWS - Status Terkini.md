@@ -1,7 +1,7 @@
 ---
 title: LWS — Status Terkini
 tags: [lws, status]
-updated: 2026-11-16
+updated: 2026-12-16
 ---
 # Status Terkini
 
@@ -12,9 +12,9 @@ updated: 2026-11-16
 - Dashboard publik `/laporan`, tabel publik, ekspor penyaluran, pencarian, dan grafik tahunan telah diimplementasikan.
 - Input nominal homepage sudah memakai formatter string yang menjaga titik ribuan dan posisi kursor saat Livewire memperbarui form.
 - Perhitungan dashboard admin/publik dipusatkan di `app/DashboardReportData.php`.
-- Perubahan lokal terbaru (16 November): form Wakaf menuju halaman pembayaran terpisah melalui SPA; pemulihan satu kali saat request Wakaf mendapat 419 dan log diagnostik ditambahkan. Belum dideploy.
-- Pada pemeriksaan 8 November, `git status` menunjukkan `.obsidian/` belum dilacak. Periksa ulang status saat melanjutkan; jangan menganggap perubahan percakapan sebelumnya belum di-commit.
-- Status deploy terbaru belum dikonfirmasi pengguna. Bukti bahwa hosting masih memakai aset lama berasal dari pemeriksaan 6 November, bukan status live hari ini.
+- Perubahan lokal terbaru (16 November): form Wakaf menuju halaman pembayaran terpisah melalui SPA; pemulihan satu kali saat request Wakaf mendapat 419 dan log diagnostik ditambahkan. Status deploy belum dikonfirmasi pengguna.
+- Pada awal audit 24 November, working tree bersih dan catatan LWS/AGENTS/memory terdaftar di Git. Periksa ulang status saat melanjutkan; jangan menganggap perubahan percakapan sebelumnya belum di-commit.
+- Status deploy terbaru belum dikonfirmasi pengguna. Pemeriksaan hosting terakhir yang dicatat adalah 16 November; audit 24 November tidak mengakses hosting.
 
 ## Masalah terbuka: Page Expired / HTTP 419
 
@@ -52,3 +52,50 @@ updated: 2026-11-16
 - Pemeriksaan hosting 16 November: satu form DonationFlow terlihat dan request Livewire tanpa updates/calls mendapat 200. Gangguan intermiten belum berhasil direproduksi.
 - Verifikasi lokal: 16 test PHP/122 assertion dan 6 test JavaScript lulus; pengujian PHP diulang setelah perubahan akhir dan tetap lulus. Build berhasil. Preview browser lokal terhalang MySQL 127.0.0.1:3306 connection refused; server sementara dihentikan.
 - Langkah berikut: deploy kode + seluruh public/build, optimize cache, lalu uji homepage → pembayaran → upload pada hosting. Bila 419 bertahan, cocokkan waktu kejadian dengan warning log; cek persistensi sessions/database bersama. Tidak ada migration baru.
+
+
+## Audit dokumentasi 24 November 2026
+
+- Source lokal dibaca ulang: routes, komponen checkout/publik/admin, model/migration, mail, export, seeders, config dan setup test.
+- README dan lima catatan LWS diselaraskan; memory tetap riwayat dengan koreksi eksplisit pada keterangan yang keliru.
+- Temuan penting: email saat ini sinkron, seeder admin bisa mereset akun contoh, migration enum hanya MySQL, setup test lama dan baru berbeda, ekspor penyaluran tidak mengikuti urutan/filter tabel.
+- Versi direct dependency dikonfirmasi melalui composer show; route aplikasi dikonfirmasi lewat route:list. Tujuh dokumen dan 103 tautan/referensi diperiksa valid; seluruh nama route aplikasi tercakup di Peta Project; git diff --check bersih.
+- Tidak menjalankan suite test aplikasi atau build ulang karena perubahan hanya dokumentasi. Tidak ada perubahan kode, schema, data maupun production.
+- Pekerjaan berikut: ikuti permintaan fitur pengguna; untuk 419, konfirmasi versi yang dideploy dan bukti request/log saat kejadian. Jangan menyatakan hosting sudah diperbaiki hanya berdasarkan dokumentasi.
+
+
+## 4 Desember 2026 — Peta Graphify
+
+- Graphify 0.9.125 selesai memetakan 135 file kode dan 9 dokumen (144 file); output `graphify-out/graph.html`, `graph.json`, `GRAPH_REPORT.md`, `GRAPH_HEALTH.txt`.
+- Peta berisi 747 node, 1040 hubungan, 125 komunitas (banyak kelompok kecil). Semua 9 dokumen dibaca lengkap. Vendor/node_modules/public/storage/.env/konfigurasi editor dikecualikan.
+- Keterbatasan: 42 file kode tidak menghasilkan simbol; 21 file format tidak terklasifikasi. Diagnostik: 4 dangling endpoint, 5 self-loop, 27 hubungan berulang digabung pada graph undirected. Gunakan peta untuk navigasi, lalu verifikasi source.
+- Ekstraksi kode lokal tanpa LLM. Semantik memakai satu subagen host; tool tidak memberikan counter token, jadi biaya token persis tidak diketahui. Tidak menggunakan API berbayar eksternal.
+- Benchmark bawaan memperkirakan 44.9x pengurangan konteks query (estimasi, bukan jaminan akurasi atau pengukuran tagihan).
+- Tidak ada perubahan kode aplikasi/database/deploy. Hasil graph lokal diabaikan Git melalui `/graphify-out/` pada `.gitignore`, sesuai permintaan pengguna. Catatan ini ditulis setelah snapshot graph; bila konteks berubah, lakukan update graph.
+
+
+## 16 Desember 2026 — Angka grafik dashboard publik
+
+- Seluruh grafik publik memakai penanda `data-show-values`; plugin lokal `resources/js/chart-values.js` didaftarkan sebelum Livewire berjalan. Grafik batang menampilkan nominal nonnol tanpa hover, dalam format ringkas Rp/rb/jt/M, font 9–11 px sesuai kepadatan. Tooltip tetap menyediakan nominal lengkap.
+- Grafik donat menampilkan nominal pada legenda agar irisan kecil tetap bisa dibaca. Grafik batang padat memiliki area geser horizontal dan lebar minimum yang bertambah mengikuti jumlah tahun; angka tidak dipadatkan mengikuti lebar layar HP.
+- Helper grafik masih dipakai bersama, tetapi penanda hanya ditambahkan pada dashboard publik; perilaku dashboard admin dan perhitungan sumber data tetap.
+- Verifikasi: 3 test JavaScript `ChartValues.test.mjs` lulus; `npm run build` berhasil (peringatan bundel >500 kB masih ada); `git diff --check` bersih. Belum diverifikasi secara visual di browser atau dideploy ke hosting. Pencarian Modern Web Guidance via npx terhalang DNS registry npm; API plugin/legenda dicocokkan dengan dokumentasi Chart.js.
+- Langkah berikut: periksa tampilan `/laporan` dengan data aktual di desktop/HP, lalu deploy kode beserta seluruh `public/build`. Tidak ada migration atau perubahan database. Peta Graphify masih snapshot 4 Desember dan belum diperbarui untuk perubahan ini.
+
+
+## 16 Desember 2026 — Pemeriksaan browser desktop dan HP
+
+- Dashboard publik lokal berhasil diakses dengan database lokal yang tersedia; tidak mengubah atau menambahkan data. Semua delapan grafik diperiksa langsung di browser.
+- Ukuran viewport: desktop 1280×720 dan 1440×900; simulasi HP 390×844 dan 320×740. Angka batang pada data saat ini terbaca tanpa tumpang tindih; nominal donat terlihat di legenda.
+- Ditemukan legenda unit usaha terpotong di HP. Tinggi canvas pada layar kecil sekarang mengikuti jumlah unit (`200 + jumlah unit × 44` px, minimum 288); desktop tetap h-64. Diperiksa ulang di 320 px dan seluruh delapan item legenda tampil.
+- Lebar minimum grafik tahunan diperkecil agar lebih banyak grafik muat di HP; wadah tetap bisa digeser jika perlu. Ditambahkan petunjuk geser dan fokus keyboard pada wadah grafik. Geser bulanan diuji sampai Desember; scrollLeft 482 dari lebar konten 720/viewport wadah 238. Halaman HP tidak melebar: documentWidth 320 pada viewport 320 (juga 390 pada viewport 390).
+- Browser console tidak mencatat error/warning saat pemeriksaan. Build ulang berhasil; peringatan ukuran bundel >500 kB masih ada. Perubahan ini layout saja, bukan perhitungan data; tiga test label JS lulus kembali dan git diff --check bersih.
+- Batas verifikasi: simulasi ukuran layar browser, bukan perangkat HP fisik; belum deploy atau memeriksa hosting production. Layout diuji dengan data lokal yang tersedia, bukan jaminan untuk setiap kemungkinan dataset. Preview server sementara dihentikan setelah pemeriksaan.
+- Langkah berikut: deploy kode dan seluruh hasil public/build, lalu periksa halaman laporan di hosting. Isu 419 terpisah tetap belum dinyatakan selesai.
+
+
+## 16 Desember 2026 — Panduan GitHub ke hosting
+
+- Ditambahkan panduan push/pull konkret pada [[LWS - Pengujian dan Deploy]]: review/stage aset build lengkap, commit/push main, fetch/review seluruh rentang commit di hosting, backup privat, maintenance, pull --ff-only, pemeriksaan migration, optimize/up dan smoke check.
+- Pemeriksaan Git lokal memastikan tidak ada perubahan migration/dependency untuk update grafik; aset public/build dilacak, .env dan graphify-out diabaikan. Hosting yang tertinggal dapat menerima migration dari commit lain, sehingga seluruh selisih tetap harus ditinjau.
+- Agent tidak menjalankan commit, push, pull hosting atau deploy. Langkah berikut: pengguna mengikuti panduan, berhenti saat error, lalu mengonfirmasi hasil hosting.

@@ -1,6 +1,6 @@
 # Project Memory — Lembaga Wakaf Syafa'aturrasul (LWS)
 
-Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
+Terakhir diperbarui: 24 November 2026 (Asia/Jakarta).
 
 > [!info] Konteks untuk melanjutkan project
 > Mulai dari [[LWS - Mulai di Sini]] dan [[LWS - Status Terkini]]. Dokumen ini adalah riwayat; detail lama yang bertentangan tidak menggantikan kode dan keputusan terbaru.
@@ -215,7 +215,7 @@ Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
 ### Middleware: `AdminMiddleware`
 - Cek `auth()->user()->is_admin`
 - Jika tidak admin → redirect ke `/admin/login`
-- Dipasang di semua route `/admin/*` kecuali login
+- Dipasang pada route pengelolaan/ekspor admin. Login dan logout memakai web; route logout tidak memiliki alias middleware admin.
 
 ### Dashboard (`/admin/donations`)
 - **4 Kartu Statistik**: Total Terkumpul Donasi Umum + Kampanye (approved), Total Unit Usaha, Penyaluran Total, SALDO LWS
@@ -225,7 +225,7 @@ Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
 - **Total Donasi Terkumpul per Tahun** di atas Komposisi per Kategori: menjumlahkan donasi umum dan kampanye berstatus `approved`, berdasarkan `created_at`.
 - Pengumpulan wakaf dimulai pada 2024; grafik tahunan otomatis menambahkan tahun berjalan, termasuk 2027 dan seterusnya. Tahun tanpa transaksi bernilai nol.
 - **Donasi Terbaru** (tabel 5 data terakhir)
-- **Grafik Penyaluran Donasi** tepat di bawah Donasi Terbaru:
+- **Grafik Penyaluran Donasi** berada di bawah Laporan Unit Usaha; urutan terbaru Donasi Terbaru → Unit Usaha → Penyaluran:
   - Total Dana Disalurkan dan ringkasan nominal per kategori untuk semua periode.
   - Grafik batang **Penyaluran per Tahun** berdasarkan `disbursed_at`, sejak 2024 sampai tahun berjalan.
   - Tiga seri: Wakaf Pembangunan, Wakaf Produktif, Donasi Pendidikan.
@@ -233,8 +233,8 @@ Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
   - Grafik donat penyaluran sudah dihapus sesuai permintaan pengguna; grafik donat Komposisi per Kategori donasi tetap ada.
   - Tautan Kelola Penyaluran menggunakan `wire:navigate`.
 - **Laporan Unit Usaha**:
-  - 4 kartu statistik (total laporan, total uang, rata-rata, jumlah unit)
-  - **Grafik Tren Pemasukan Perbulan** (bar chart, Chart.js) — sum `jumlah_uang` per bulan dari semua laporan
+  - 3 kartu statistik (total laporan, total uang, rata-rata).
+  - **Grafik Tren Pemasukan Perbulan** khusus Hasil Keuntungan SR Bakery; grafik tahunan menjumlahkan seluruh unit usaha.
   - **Grafik Komposisi per Unit Usaha** (doughnut chart, Chart.js) — sum per `nama` unit usaha
   - 5 laporan terbaru
 - **Quick Actions**: Kelola Penyaluran, Kelola Kampanye, Laporan Unit Usaha, Kelola Donasi, Lihat Halaman Donasi
@@ -245,7 +245,7 @@ Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
 - Tabel desktop + card mobile (responsive)
 - Aksi: **Approve** | **Reject** | **Delete**
 - Lihat bukti transfer (modal image)
-- Export CSV (Excel)
+- Export XLSX (PhpSpreadsheet), bukan CSV.
 - Pagination (10 per page)
 
 ### Kelola Kampanye (`/admin/campaigns`)
@@ -257,8 +257,8 @@ Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
 
 ### Kelola Donasi Kampanye (`/admin/campaign-donation`)
 - Sama seperti donasi umum tapi dengan kolom kampanye
-- Approve → increment `raised_amount` + `donor_count` di campaign
-- Reject/Delete → decrement jika status sebelumnya approved
+- Approve mengubah status menjadi approved; raised_amount/donor_count tidak di-increment oleh manager.
+- Reject mengubah status; Delete menghapus transaksi. Tidak ada decrement saldo campaign pada manager; progress dihitung dari donasi approved.
 - Filter + Search + Export + Pagination
 
 ### Laporan Unit Usaha (`/admin/unit-usaha`)
@@ -347,7 +347,7 @@ Terakhir diperbarui: 16 November 2026 (Asia/Jakarta).
 - Donasi umum → `NewDonationMail` → `emails/new-donation.blade.php`
 - Donasi kampanye → `CampaignDonationMail` → `emails/campaign-verification.blade.php`
 - Dikirim ke: `config('mail.admin_address')` (env `MAIL_TO_ADMIN`, default `workrahmattb@gmail.com`)
-- Menggunakan Queue (ShouldQueue interface) — `send()` otomatis di-queue karena Mailable implements ShouldQueue. **Pastikan queue worker jalan di production** (kalau tidak, email tidak terkirim senyap).
+- Koreksi audit 24 November: kedua Mailable tidak mengimplementasikan ShouldQueue; `Mail::send()` mengirim sinkron. Import ShouldQueue/trait Queueable bukan bukti email diantrekan. Worker bukan syarat pengiriman alur saat ini.
 - Try-catch agar tidak gagalkan donasi jika email error
 
 ### Export Excel (`ExportController`)
@@ -619,7 +619,7 @@ npm run build
 - Route `reports.table`: `/laporan/data/{section}`, hanya menerima `penyaluran`, `unit-usaha`, `donasi-umum`. Komponen `PublicReportTable` memiliki section terkunci, pencarian, dan pagination 15 data. Tidak menyediakan method CRUD atau akses ekspor admin.
 - Tabel publik penyaluran: nomor, tanggal, deskripsi, kategori, nominal; tanggal terbaru di atas, tanggal kosong terakhir.
 - Tabel publik unit usaha: nomor, tanggal, nama unit/laporan, nominal, catatan; tanggal terbaru di atas.
-- Tabel publik donasi umum hanya menampilkan donasi `approved`: nomor, tanggal, kategori, nominal. Seluruh identitas donatur disembunyikan (termasuk nama, nomor telepon, kode transaksi, rekening dan bukti transfer); query hanya memilih kolom yang ditampilkan.
+- Tabel Wakaf publik hanya approved: nomor, tanggal, nama tampilan, kategori, nominal. Nama non-anonim ditampilkan; anonim Hamba Allah. Nomor telepon, kode transaksi, rekening dan bukti transfer tidak dimuat.
 - Perhitungan dashboard dipindahkan ke `app/DashboardReportData.php` agar dipakai bersama admin/publik. `AdminDashboard` mempertahankan data dan view sebelumnya. Mode publik memakai kategori donasi approved saja agar informasi publik sesuai dana terverifikasi.
 - File UI: `resources/views/livewire/public-dashboard.blade.php` dan `public-report-table.blade.php`, memakai layout publik yang sudah ada. Tidak mengarahkan pengunjung ke route admin.
 - `PublicReportsTest` menguji akses guest, semua grafik, data pribadi tersembunyi, status approved, pencarian/pagination, route invalid, dan admin tetap terlindungi.
@@ -682,3 +682,30 @@ npm run build
 - Endpoint GET sesi no-store serta wrapper fetch DonationFlow mengatasi token stale dengan satu kali refresh-token/retry hanya saat 419, tanpa CSRF exception atau perubahan APP_KEY.
 - Tambah warning diagnostik 419 yang tidak mencatat nilai cookie/token/data donatur.
 - Hosting saat diperiksa merespons request Livewire kosong 200; penyebab 419 intermiten belum terbukti. Status belum deploy. Detail terkini: [[LWS - Status Terkini]].
+
+
+### 24 November 2026 — Konsolidasi dokumentasi berdasarkan kode
+
+- README ditulis ulang untuk memasukkan laporan publik, penyaluran, checkout SPA, perhitungan dan jalur membaca konteks AI.
+- Peta Project dilengkapi seluruh route aplikasi, schema logis/relasi database dari migration, validasi/state, batas akses, perilaku file, mail dan ekspor.
+- Pengujian dan Deploy dilengkapi konfigurasi environment tanpa rahasia, risiko seeder, setup SQLite/MySQL, langkah update yang menjaga data, serta troubleshooting.
+- Koreksi keterangan lama: email sinkron (bukan queued), manager CampaignDonation tidak increment/decrement saldo, grafik bulanan unit usaha hanya SR Bakery, UI publik menampilkan nama non-anonim.
+- Tidak mengubah kode aplikasi, data, dependency, migration atau hosting. Validasi dokumentasi dilakukan terhadap source/route; hasil test 16 November tetap historis.
+
+
+### 4 Desember 2026 — Pemetaan Graphify selesai
+
+- Output lokal graphify-out: HTML interaktif, JSON graph, laporan dan diagnostik. 144 file dipetakan menjadi 747 node/1040 edge.
+- Semua sembilan dokumen semantik tercakup; batas parser/endpoint ditulis dalam GRAPH_REPORT dan Status Terkini. Tidak mengubah aplikasi atau database.
+
+- Folder `/graphify-out/` ditambahkan ke `.gitignore` agar hasil pemetaan lokal tidak ikut commit/push/deploy. Tidak ada file Graphify yang sebelumnya terlacak Git.
+
+
+### 16 Desember 2026 — Label angka grafik publik
+
+Permintaan pengguna: nominal grafik dashboard publik terlihat tanpa hover dengan font sesuai UI. Ditambahkan plugin lokal Chart.js untuk nominal ringkas pada batang nonnol dan legenda donat; font batang 9–11 px, label vertikal saat padat, wadah horizontal scroll pada layar sempit. Hanya canvas publik diberi penanda; sumber angka dan admin tetap. Tiga test JS lulus, build sukses dengan peringatan ukuran bundel yang sudah ada, diff check bersih. Belum diuji visual/browser atau deploy; tidak ada migration. Graphify belum diperbarui.
+
+
+### 16 Desember 2026 — Verifikasi visual grafik publik
+
+Browser lokal diperiksa pada desktop 1280/1440 px serta simulasi HP 390/320 px. Ditemukan legenda donat unit usaha terpotong pada HP; diperbaiki dengan tinggi canvas mengikuti jumlah item untuk layar kecil. Lebar minimum grafik tahunan diringkas dan petunjuk geser ditambahkan; scroll bulanan sampai periode terakhir berhasil. Seluruh legenda data saat ini tampil setelah perbaikan, label tidak bertumpuk, tidak ada overflow halaman atau console error yang teramati. Build sukses (warning ukuran bundel tetap), test label JS lulus dan diff check bersih. Belum deploy; HP fisik dan dataset lain belum diuji.

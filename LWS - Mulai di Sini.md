@@ -2,7 +2,7 @@
 title: LWS — Mulai di Sini
 aliases: [LWS Home, Lanjutkan Project LWS]
 tags: [lws, project, index]
-updated: 2026-11-08
+updated: 2026-12-04
 ---
 # LWS — Mulai di Sini
 
@@ -18,6 +18,17 @@ Pusat konteks project `lwsvidecode`, aplikasi wakaf/donasi Lembaga Wakaf Syafa'a
 - [[LWS - Keputusan Project|Penamaan UI, privasi, dan keputusan yang disepakati]]
 - [[LWS - Pengujian dan Deploy|Validasi perubahan dan langkah deploy]]
 - [[memory|Riwayat lengkap pekerjaan]]
+
+## Urutan membaca untuk AI
+
+1. `AGENTS.md`: batas kerja, skill, Boost, dan peraturan repository.
+2. [[LWS - Status Terkini]]: pekerjaan terakhir dan isu terbuka.
+3. [[LWS - Peta Project]]: sumber kode, seluruh route, schema/relasi, alur, validasi dan email.
+4. [[LWS - Keputusan Project]]: penamaan dan batas privasi yang harus dipertahankan.
+5. [[LWS - Pengujian dan Deploy]]: environment, risiko seeder, test yang relevan, dan update server.
+6. [[memory]] hanya bila perlu riwayat alasan perubahan. Baca source area terkait sebelum membuat perubahan.
+
+Versi paket persis diperiksa ulang dari Composer/lockfile. Schema catatan berasal dari migration lokal; cek Boost bila memerlukan kondisi database aktif. Tidak perlu membaca vendor/node_modules seluruhnya untuk memahami domain project.
 
 ## Cara melanjutkan
 
@@ -37,3 +48,11 @@ flowchart TD
     E --> G[DashboardReportData]
     B --> H[Pengujian dan Deploy]
 ```
+
+
+## Peta Graphify
+
+- [[graphify-out/GRAPH_REPORT|Laporan hubungan kode dan dokumentasi]]
+- Peta interaktif: `graphify-out/graph.html` (buka sebagai file HTML di browser).
+- Data yang bisa ditelusuri AI: `graphify-out/graph.json`; gunakan `graphify query "pertanyaan"` dari root project.
+- Baca `graphify-out/GRAPH_HEALTH.txt` untuk batas integritas; peta tidak menggantikan kode aktual dan perlu diperbarui setelah perubahan.

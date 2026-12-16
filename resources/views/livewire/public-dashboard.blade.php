@@ -85,12 +85,15 @@
                         </h3>
                         <span class="text-xs text-slate-400 font-medium">12 bulan terakhir</span>
                     </div>
-                    <div class="h-72 relative">
-                        <canvas
-                            x-init='initMonthlyChart($el, @json($monthlyLabels), @json($monthlyWakafPembangunanAmounts), @json($monthlyWakafProduktifAmounts), @json($monthlyDonasiPendidikanAmounts))'
-                            class="w-full h-full">
-                        </canvas>
+                    <div class="overflow-x-auto" tabindex="0" aria-label="Grafik, geser ke samping untuk melihat seluruh periode">
+                        <div class="h-72 relative" style="min-width: {{ max(720, count($monthlyLabels) * 60) }}px">
+                            <canvas data-show-values
+                                x-init='initMonthlyChart($el, @json($monthlyLabels), @json($monthlyWakafPembangunanAmounts), @json($monthlyWakafProduktifAmounts), @json($monthlyDonasiPendidikanAmounts))'
+                                class="w-full h-full">
+                            </canvas>
+                        </div>
                     </div>
+                    <p class="mt-2 text-xs text-slate-500">Geser grafik ke samping untuk melihat seluruh bulan.</p>
                 </div>
 
                 {{-- Yearly Trend Chart (Chart.js) --}}
@@ -104,26 +107,32 @@
                         </h3>
                         <span class="text-xs text-slate-400 font-medium">Sejak 2024</span>
                     </div>
-                    <div class="h-72 relative">
-                        <canvas
-                            x-init='initYearlyChart($el, @json($yearlyLabels), @json($yearlyWakafPembangunanAmounts), @json($yearlyWakafProduktifAmounts), @json($yearlyDonasiPendidikanAmounts))'
-                            class="w-full h-full">
-                        </canvas>
+                    <div class="overflow-x-auto" tabindex="0" aria-label="Grafik, geser ke samping untuk melihat seluruh periode">
+                        <div class="h-72 relative" style="min-width: {{ max(280, count($yearlyLabels) * 90) }}px">
+                            <canvas data-show-values
+                                x-init='initYearlyChart($el, @json($yearlyLabels), @json($yearlyWakafPembangunanAmounts), @json($yearlyWakafProduktifAmounts), @json($yearlyDonasiPendidikanAmounts))'
+                                class="w-full h-full">
+                            </canvas>
+                        </div>
                     </div>
+                    <p class="mt-2 text-xs text-slate-500 sm:hidden">Geser ke samping bila ada periode yang belum terlihat.</p>
                 </div>
             </div>
 
             <div class="bg-white rounded-2xl p-6 border border-emerald-50 shadow-sm">
                 <h3 class="text-lg font-bold text-emerald-800 mb-1">Total Donasi Terkumpul per Tahun</h3>
                 <p class="text-sm text-slate-500 mb-6">Wakaf dan donasi yang disetujui · Sejak 2024</p>
-                <div class="h-72 relative" wire:ignore>
-                    <canvas
-                        x-init='initTotalYearlyChart($el, @json($yearlyLabels), @json($yearlyTotalAmounts))'
-                        role="img"
-                        aria-label="Grafik total donasi terkumpul per tahun"
-                        class="w-full h-full">
-                    </canvas>
+                <div class="overflow-x-auto" tabindex="0" aria-label="Grafik, geser ke samping untuk melihat seluruh periode">
+                    <div class="h-72 relative" style="min-width: {{ max(260, count($yearlyLabels) * 65) }}px" wire:ignore>
+                        <canvas data-show-values
+                            x-init='initTotalYearlyChart($el, @json($yearlyLabels), @json($yearlyTotalAmounts))'
+                            role="img"
+                            aria-label="Grafik total donasi terkumpul per tahun"
+                            class="w-full h-full">
+                        </canvas>
+                    </div>
                 </div>
+                <p class="mt-2 text-xs text-slate-500 sm:hidden">Geser ke samping bila ada periode yang belum terlihat.</p>
             </div>
 
             {{-- Charts Section - Row 2: Category Pie + Stats --}}
@@ -137,7 +146,7 @@
                         Komposisi per Kategori
                     </h3>
                     <div class="h-64 relative">
-                        <canvas
+                        <canvas data-show-values
                             x-init='initCategoryChart($el, @json($categoryLabels), @json($categoryAmounts), @json($categoryColors))'
                             class="w-full h-full">
                         </canvas>
@@ -261,12 +270,15 @@
                                 </h4>
                                 <span class="text-xs text-slate-400 font-medium">Hasil Keuntungan SR Bakery</span>
                             </div>
-                            <div class="h-64 relative">
-                                <canvas
-                                    x-init='initUnitUsahaMonthlyChart($el, @json($unitUsahaMonthlyLabels), @json($unitUsahaMonthlyAmounts))'
-                                    class="w-full h-full">
-                                </canvas>
+                            <div class="overflow-x-auto" tabindex="0" aria-label="Grafik, geser ke samping untuk melihat seluruh periode">
+                                <div class="h-64 relative" style="min-width: {{ max(480, count($unitUsahaMonthlyLabels) * 40) }}px">
+                                    <canvas data-show-values
+                                        x-init='initUnitUsahaMonthlyChart($el, @json($unitUsahaMonthlyLabels), @json($unitUsahaMonthlyAmounts))'
+                                        class="w-full h-full">
+                                    </canvas>
+                                </div>
                             </div>
+                            <p class="mt-2 text-xs text-slate-500">Geser grafik ke samping untuk melihat seluruh bulan.</p>
                         </div>
 
                         {{-- Per Unit Doughnut Chart --}}
@@ -280,8 +292,8 @@
                                 </h4>
                                 <span class="text-xs text-slate-400 font-medium">Berdasarkan total</span>
                             </div>
-                            <div class="h-64 relative">
-                                <canvas
+                            <div class="relative h-[var(--unit-chart-height)] sm:h-64" style="--unit-chart-height: {{ max(288, 200 + count($unitUsahaUnitLabels) * 44) }}px">
+                                <canvas data-show-values
                                     x-init='initUnitUsahaUnitChart($el, @json($unitUsahaUnitLabels), @json($unitUsahaUnitAmounts), @json($unitUsahaUnitColors))'
                                     class="w-full h-full">
                                 </canvas>
@@ -292,14 +304,17 @@
                     <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm mb-6">
                         <h4 class="text-sm font-bold text-purple-800">Pemasukan Unit Usaha per Tahun</h4>
                         <p class="text-xs text-slate-400 mt-1 mb-4">Seluruh unit usaha · Berdasarkan tanggal laporan · Sejak 2024</p>
-                        <div class="h-72 relative" wire:ignore>
-                            <canvas
-                                x-init='initTotalYearlyChart($el, @json($yearlyLabels), @json($unitUsahaYearlyAmounts), "Pemasukan Unit Usaha", "#8b5cf6")'
-                                role="img"
-                                aria-label="Grafik pemasukan seluruh unit usaha per tahun"
-                                class="w-full h-full">
-                            </canvas>
+                        <div class="overflow-x-auto" tabindex="0" aria-label="Grafik, geser ke samping untuk melihat seluruh periode">
+                            <div class="h-72 relative" style="min-width: {{ max(260, count($yearlyLabels) * 65) }}px" wire:ignore>
+                                <canvas data-show-values
+                                    x-init='initTotalYearlyChart($el, @json($yearlyLabels), @json($unitUsahaYearlyAmounts), "Pemasukan Unit Usaha", "#8b5cf6")'
+                                    role="img"
+                                    aria-label="Grafik pemasukan seluruh unit usaha per tahun"
+                                    class="w-full h-full">
+                                </canvas>
+                            </div>
                         </div>
+                        <p class="mt-2 text-xs text-slate-500 sm:hidden">Geser ke samping bila ada periode yang belum terlihat.</p>
                     </div>
 
                 </div>
@@ -320,14 +335,17 @@
                 <div class="mt-8 border-t border-slate-100 pt-6">
                     <h4 class="text-lg font-bold text-emerald-800">Penyaluran per Tahun</h4>
                     <p class="text-sm text-slate-500 mt-1 mb-6">Berdasarkan tanggal penyaluran · Sejak 2024</p>
-                    <div class="h-72 relative" wire:ignore>
-                        <canvas
-                            x-init='initYearlyChart($el, @json($yearlyLabels), @json($yearlyDisbursementsByCategory["wakaf_pembangunan"]), @json($yearlyDisbursementsByCategory["wakaf_produktif"]), @json($yearlyDisbursementsByCategory["donasi_pendidikan"]))'
-                            role="img"
-                            aria-label="Grafik penyaluran per tahun menurut kategori"
-                            class="w-full h-full">
-                        </canvas>
+                    <div class="overflow-x-auto" tabindex="0" aria-label="Grafik, geser ke samping untuk melihat seluruh periode">
+                        <div class="h-72 relative" style="min-width: {{ max(280, count($yearlyLabels) * 90) }}px" wire:ignore>
+                            <canvas data-show-values
+                                x-init='initYearlyChart($el, @json($yearlyLabels), @json($yearlyDisbursementsByCategory["wakaf_pembangunan"]), @json($yearlyDisbursementsByCategory["wakaf_produktif"]), @json($yearlyDisbursementsByCategory["donasi_pendidikan"]))'
+                                role="img"
+                                aria-label="Grafik penyaluran per tahun menurut kategori"
+                                class="w-full h-full">
+                            </canvas>
+                        </div>
                     </div>
+                    <p class="mt-2 text-xs text-slate-500 sm:hidden">Geser ke samping bila ada periode yang belum terlihat.</p>
                     @if($undatedDisbursementAmount > 0)
                         <p class="text-sm text-amber-700 mt-4">Penyaluran sebesar {{ formatRupiah($undatedDisbursementAmount) }} belum memiliki tanggal dan belum masuk grafik tahunan. Data tersebut belum termasuk grafik tahunan.</p>
                     @endif
