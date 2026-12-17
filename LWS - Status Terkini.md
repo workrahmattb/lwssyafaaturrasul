@@ -134,3 +134,10 @@ updated: 2026-12-17
 - Mengganti form edit inline di atas tabel menjadi dialog modal di tengah layar, sesuai koreksi pengguna. Native dialog dibuka dengan showModal melalui Alpine, latar redup, fokus awal nama donatur, Escape/tombol X/Batal memanggil cancelEdit, scroll halaman dikunci selama modal terbuka dan dipulihkan saat dihapus.
 - Lebar maksimal 2xl, form dua kolom pada desktop/satu kolom HP, tinggi dibatasi 90dvh dengan scroll internal. Modal tetap terbuka saat validasi gagal; field dan proses simpan tanggal/nominal/otorisasi tidak berubah.
 - Verifikasi: 7 test DonationManagerEditTest lulus, build berhasil dengan warning bundel >500 kB yang sudah ada; diff check bersih. Belum diuji interaksi visual di browser dan belum deploy. Tidak ada migration. Deploy perlu membawa aset public/build terbaru karena utility modal ditambahkan.
+
+
+## 17 Desember 2026 — Popup Unit Usaha disamakan
+
+- Sesuai permintaan pengguna, popup Tambah dan Edit Laporan Unit Usaha kini memakai pola native dialog yang sama dengan Edit Donasi Umum: panel putih, header emerald lembut, backdrop slate transparan/blur, lebar maksimum 2xl, batas tinggi 90dvh dan scroll internal. Mengganti overlay bg-black/bg-opacity-50 lama.
+- Fokus awal pada nama; Escape, tombol X dan Batal memakai action penutupan yang sudah ada. Scroll halaman dikunci selama dialog terbuka lalu dipulihkan. Field, validasi PHP, formatter nominal dan action create/update tetap.
+- Verifikasi: UnitUsahaReportSearchTest, kompilasi Blade, build dan diff check berhasil. Belum uji visual/interaksi browser atau deploy. Tidak ada perubahan PHP/schema/migration. Langkah berikut: deploy Blade dan seluruh public/build terbaru, kemudian periksa popup admin di desktop/HP.

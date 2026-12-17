@@ -207,25 +207,42 @@
 
     {{-- Create Form Modal --}}
     @if($showCreateForm)
-    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-3 sm:p-4" wire:click="closeCreateForm">
-        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[95vh] sm:max-h-[90vh] overflow-y-auto" wire:click.stop>
-            <div class="p-4 sm:p-6">
-                <div class="flex justify-between items-center mb-4 sm:mb-6">
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-800">Tambah Laporan Unit Usaha</h3>
-                    <button wire:click="closeCreateForm" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <form wire:submit.prevent="create" class="space-y-4">
+    <dialog
+        wire:key="create-unit-report"
+        wire:ignore.self
+        aria-labelledby="create-unit-report-title"
+        aria-describedby="create-unit-report-description"
+        class="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-emerald-100 bg-white p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+        x-data="{
+            previousOverflow: '',
+            init() {
+                this.previousOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+                this.$el.showModal();
+            },
+            destroy() {
+                this.$el.close();
+                document.body.style.overflow = this.previousOverflow;
+            }
+        }"
+        x-on:cancel.prevent="$wire.closeCreateForm()"
+    >
+        <div class="flex items-start justify-between gap-4 border-b border-emerald-100 bg-emerald-50 p-4 sm:p-6">
+            <div>
+                <h3 id="create-unit-report-title" class="text-lg font-bold text-emerald-800">Tambah Laporan Unit Usaha</h3>
+                <p id="create-unit-report-description" class="mt-1 text-sm text-slate-500">Isi data pemasukan unit usaha, lalu simpan laporan.</p>
+            </div>
+            <button type="button" wire:click="closeCreateForm" aria-label="Tutup formulir laporan unit usaha" class="rounded-lg p-2 text-slate-500 hover:bg-emerald-100 hover:text-emerald-800">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+                <form wire:submit.prevent="create" class="space-y-4 p-4 sm:p-6">
                     {{-- Nama --}}
                     <div>
                         <label class="block text-sm font-semibold text-slate-700 mb-2">Nama <span class="text-red-500">*</span></label>
                         <input
                             type="text"
-                            wire:model="nama"
+                            wire:model="nama" autofocus
                             placeholder="Nama laporan / unit usaha"
                             class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border-2 border-slate-200 rounded-xl focus:border-emerald-500 focus:ring-0 text-sm sm:text-base"
                         >
@@ -287,32 +304,47 @@
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
+    </dialog>
     @endif
 
     {{-- Edit Form Modal --}}
     @if($showEditForm)
-    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-3 sm:p-4" wire:click="closeEditForm">
-        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[95vh] sm:max-h-[90vh] overflow-y-auto" wire:click.stop>
-            <div class="p-4 sm:p-6">
-                <div class="flex justify-between items-center mb-4 sm:mb-6">
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-800">Edit Laporan Unit Usaha</h3>
-                    <button wire:click="closeEditForm" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <form wire:submit.prevent="update" class="space-y-4">
+    <dialog
+        wire:key="edit-unit-report"
+        wire:ignore.self
+        aria-labelledby="edit-unit-report-title"
+        aria-describedby="edit-unit-report-description"
+        class="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-emerald-100 bg-white p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+        x-data="{
+            previousOverflow: '',
+            init() {
+                this.previousOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+                this.$el.showModal();
+            },
+            destroy() {
+                this.$el.close();
+                document.body.style.overflow = this.previousOverflow;
+            }
+        }"
+        x-on:cancel.prevent="$wire.closeEditForm()"
+    >
+        <div class="flex items-start justify-between gap-4 border-b border-emerald-100 bg-emerald-50 p-4 sm:p-6">
+            <div>
+                <h3 id="edit-unit-report-title" class="text-lg font-bold text-emerald-800">Edit Laporan Unit Usaha</h3>
+                <p id="edit-unit-report-description" class="mt-1 text-sm text-slate-500">Perbarui data pemasukan unit usaha, lalu simpan perubahan.</p>
+            </div>
+            <button type="button" wire:click="closeEditForm" aria-label="Tutup formulir laporan unit usaha" class="rounded-lg p-2 text-slate-500 hover:bg-emerald-100 hover:text-emerald-800">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+                <form wire:submit.prevent="update" class="space-y-4 p-4 sm:p-6">
                     {{-- Nama --}}
                     <div>
                         <label class="block text-sm font-semibold text-slate-700 mb-2">Nama <span class="text-red-500">*</span></label>
                         <input
                             type="text"
-                            wire:model="nama"
+                            wire:model="nama" autofocus
                             placeholder="Nama laporan / unit usaha"
                             class="w-full px-3 sm:px-4 py-2.5 sm:py-3 border-2 border-slate-200 rounded-xl focus:border-emerald-500 focus:ring-0 text-sm sm:text-base"
                         >
@@ -374,9 +406,7 @@
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
+    </dialog>
     @endif
 
     {{-- Success Toast --}}

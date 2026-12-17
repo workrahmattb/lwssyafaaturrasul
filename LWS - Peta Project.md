@@ -52,6 +52,8 @@ File PHP/Blade di atas dibaca dari filesystem saat bekerja; catatan ini bukan sa
 - Pencarian penyaluran berdasarkan deskripsi; unit usaha berdasarkan nama/catatan. Pencarian mengembalikan pagination ke halaman pertama.
 - Section tabel publik hanya `penyaluran`, `unit-usaha`, `donasi-umum`; lihat aturan privasi di [[LWS - Keputusan Project]].
 
+Popup Tambah/Edit Laporan Unit Usaha menggunakan native dialog dengan tampilan yang sama seperti Edit Donasi Umum; action create/update dan field tidak berubah.
+
 ## Tampilan dashboard
 
 Urutan laporan: **Unit Usaha di atas Penyaluran**. Grafik donat penyaluran dihapus; grafik batang tahunan tiga kategori tetap ada. Grafik komposisi donasi dan unit usaha tetap ada.
