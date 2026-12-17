@@ -1,7 +1,7 @@
 ---
 title: LWS — Status Terkini
 tags: [lws, status]
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 # Status Terkini
 
@@ -112,3 +112,18 @@ updated: 2026-12-16
 
 - Ditambahkan teks “Penyaluran Dana Wakaf yang Terkumpul” tepat di atas tiga box kategori penyaluran pada dashboard publik, sesuai permintaan pengguna. Perubahan hanya copy/layout; nilai dan sumber data tetap.
 - Kompilasi view dan git diff --check berhasil; belum dideploy. Langkah berikut: sertakan perubahan pada update hosting berikutnya.
+
+
+## 17 Desember 2026 — Edit Kelola Donasi Umum
+
+- Ditambahkan tombol Edit pada tabel desktop dan kartu HP serta form inline di bawah header. Field: nama donatur, WhatsApp, kategori, nominal, bank dan anonim. Batal membuang perubahan; filter/pencarian/paginasi tetap.
+- Nominal menerima titik ribuan/koma desimal, minimum Rp1.000, maksimum sesuai decimal(15,2). WhatsApp boleh kosong untuk mempertahankan dukungan data lama, jika diisi harus 10–15 digit. Bank wajib ada; kategori dibatasi tiga kategori aktif. Status persetujuan, kode transaksi, created_at dan bukti tidak diubah saat edit.
+- DonationManager sekarang memeriksa admin di boot pada setiap request; ID edit Locked. Tidak ada migration atau dependency baru.
+- Verifikasi: DonationManagerEditTest dan PublicReportsTest lulus (12 test); Pint berhasil, build berhasil dengan warning bundel >500 kB yang sudah ada, git diff --check bersih. Test SQLite mengikuti pola checkout: enum MySQL historis dilewati dan kolom type diubah menjadi string hanya di database test in-memory.
+- Belum diverifikasi visual di browser atau dideploy ke hosting. Langkah berikut: review tampilan/flow edit di admin kemudian deploy kode dan hasil build bersama; data production tidak disentuh.
+
+
+## 17 Desember 2026 — Edit tanggal Donasi Umum
+
+- Sesuai permintaan lanjutan, form edit ditambah Tanggal Donasi. Memperbarui tanggal created_at setelah validasi Y-m-d, mempertahankan jam/menit/detik lama. Koreksi tanggal mengubah urutan tabel serta kelompok bulanan/tahunan laporan sesuai tanggal baru. Ini menggantikan batas edit tanggal pada catatan sebelumnya.
+- Verifikasi: 13 test/93 assertion pada DonationManagerEditTest dan PublicReportsTest lulus; mencakup tanggal tidak valid ditolak dan penggantian tahun/tanggal dengan waktu tetap. Pint dan diff check berhasil. Tidak ada migration; belum browser/deploy.

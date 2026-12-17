@@ -709,3 +709,13 @@ Permintaan pengguna: nominal grafik dashboard publik terlihat tanpa hover dengan
 ### 16 Desember 2026 — Verifikasi visual grafik publik
 
 Browser lokal diperiksa pada desktop 1280/1440 px serta simulasi HP 390/320 px. Ditemukan legenda donat unit usaha terpotong pada HP; diperbaiki dengan tinggi canvas mengikuti jumlah item untuk layar kecil. Lebar minimum grafik tahunan diringkas dan petunjuk geser ditambahkan; scroll bulanan sampai periode terakhir berhasil. Seluruh legenda data saat ini tampil setelah perbaikan, label tidak bertumpuk, tidak ada overflow halaman atau console error yang teramati. Build sukses (warning ukuran bundel tetap), test label JS lulus dan diff check bersih. Belum deploy; HP fisik dan dataset lain belum diuji.
+
+
+### 17 Desember 2026 — Edit Donasi Umum admin
+
+DonationManager kini memiliki edit inline untuk nama, WhatsApp opsional, kategori, nominal (format ribuan, koma desimal), bank dan anonim; tombol tersedia desktop/HP. ID edit dikunci dan boot memeriksa admin. Status, kode transaksi, tanggal serta bukti tidak diubah oleh edit. Tambahan pengujian mencakup save, validasi/perbaikan input, batal, non-admin, ID terkunci dan data tidak ditemukan; kelompok edit dan laporan publik lulus 12 test. Pint/build/diff check berhasil. Tidak ada migration; belum browser/deploy.
+
+
+### 17 Desember 2026 — Tambahan edit tanggal donasi
+
+Permintaan lanjutan: tanggal Donasi Umum juga bisa diedit. Ditambahkan input tanggal dengan validasi Y-m-d; save mengubah tanggal created_at dan mempertahankan waktu sebelumnya. Pengelompokan laporan mengikuti tanggal baru. Ini menggantikan batas tanggal pada implementasi sebelumnya. Test tanggal valid/tidak valid dan kelompok edit/publik lulus, 13 test; tanpa migration, belum deploy.

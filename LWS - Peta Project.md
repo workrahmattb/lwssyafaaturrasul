@@ -44,6 +44,8 @@ File PHP/Blade di atas dibaca dari filesystem saat bekerja; catatan ini bukan sa
 
 ## Alur dan tabel
 
+- Kelola Donasi Umum (`DonationManager`) memiliki edit pada tabel desktop/kartu HP: nama, WhatsApp opsional (data lama boleh kosong), kategori, nominal minimal Rp1.000 (maksimum 2 desimal), bank, anonim dan tanggal donasi. Form inline memakai Livewire, nominal memakai titik ribuan/koma desimal. ID edit Locked dan boot memeriksa admin; status, trx_id dan bukti transfer tidak diubah oleh saveEdit. Tanggal created_at dapat diedit; jam/menit/detik lama tetap dipertahankan. Perubahan nominal/kategori donasi approved tercermin pada laporan/dashboard setelah dimuat ulang.
+
 - Form wakaf: isi data → rekening/upload bukti → sukses/pending → verifikasi admin.
 - Progress Campaign dihitung dari donasi approved melalui accessor; approve/reject manager hanya mengubah status, tidak increment/decrement `raised_amount`/`donor_count`.
 - Penyaluran: `description`, `amount`, `type`, `disbursed_at`; tanggal wajib di form namun nullable untuk data lama. Urut tanggal terbaru, null terakhir, ID sebagai pengurut tanggal sama. Nomor berlanjut antarhalaman.
