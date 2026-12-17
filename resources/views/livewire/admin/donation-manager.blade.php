@@ -55,67 +55,7 @@
             </div>
         </div>
 
-        @if($editingId !== null)
-        <section class="p-4 sm:p-6 border-b border-emerald-100 bg-emerald-50" wire:key="edit-donation-{{ $editingId }}" x-init="$el.scrollIntoView({ block: 'start', behavior: 'smooth' })" aria-labelledby="edit-donation-title">
-            <h3 id="edit-donation-title" class="text-lg font-bold text-emerald-800 mb-4">Edit Donasi Umum</h3>
-            <form wire:submit="saveEdit" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="edit-donaturName" class="block text-sm font-semibold text-slate-700 mb-1">Nama Donatur</label>
-                        <input id="edit-donaturName" type="text" wire:model="donaturName" class="w-full rounded-lg border border-slate-300 px-3 py-2">
-                        @error('donatur_name') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label for="edit-phone" class="block text-sm font-semibold text-slate-700 mb-1">Nomor WhatsApp</label>
-                        <input id="edit-phone" type="tel" wire:model="phone" class="w-full rounded-lg border border-slate-300 px-3 py-2">
-                        @error('phone') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label for="edit-amount" class="block text-sm font-semibold text-slate-700 mb-1">Nominal Donasi (Rp)</label>
-                        <input id="edit-amount" type="text" wire:model="amount" x-on:input.capture="
-                            const parts = $event.target.value.replace(/[^0-9,]/g, '').split(',');
-                            const whole = parts[0].replace(/^0+(?=\d)/, '');
-                            $event.target.value = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (parts.length > 1 ? ',' + parts[1].slice(0, 2) : '');
-                        " class="w-full rounded-lg border border-slate-300 px-3 py-2" inputmode="decimal" placeholder="Contoh: 1.500.000">
-                        @error('amount') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label for="edit-type" class="block text-sm font-semibold text-slate-700 mb-1">Kategori Donasi</label>
-                        <select id="edit-type" wire:model="type" class="w-full rounded-lg border border-slate-300 px-3 py-2">
-                            <option value="">Pilih kategori</option>
-                            <option value="wakaf_pembangunan">Wakaf Pembangunan</option>
-                            <option value="wakaf_produktif">Wakaf Produktif</option>
-                            <option value="donasi_pendidikan">Donasi Pendidikan</option>
-                        </select>
-                        @error('type') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label for="edit-bank" class="block text-sm font-semibold text-slate-700 mb-1">Bank</label>
-                        <select id="edit-bank" wire:model="paymentMethodId" class="w-full rounded-lg border border-slate-300 px-3 py-2">
-                            <option value="">Pilih bank</option>
-                            @foreach($paymentMethods as $paymentMethod)
-                                <option value="{{ $paymentMethod->id }}">{{ $paymentMethod->bank_name }} — {{ $paymentMethod->account_number }}</option>
-                            @endforeach
-                        </select>
-                        @error('payment_method_id') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
-                    </div>
-                    <div>
-                        <label for="edit-donation-date" class="block text-sm font-semibold text-slate-700 mb-1">Tanggal Donasi</label>
-                        <input id="edit-donation-date" type="date" wire:model="donationDate" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
-                        @error('donationDate') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
-                        <p class="text-xs text-slate-500 mt-1">Digunakan untuk laporan bulanan dan tahunan.</p>
-                    </div>
-                </div>
-                <label class="flex items-center gap-2 text-sm text-slate-700">
-                    <input type="checkbox" wire:model="isAnonymous"> Tampilkan sebagai anonim di laporan publik
-                </label>
-                <div class="flex gap-3">
-                    <button type="submit" wire:loading.attr="disabled" wire:target="saveEdit" class="px-4 py-2 bg-emerald-600 text-white font-semibold rounded-lg disabled:opacity-50">Simpan Perubahan</button>
-                    <button type="button" wire:click="cancelEdit" class="px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg">Batal</button>
-                </div>
-            </form>
-        </section>
-        @endif
+
 
         {{-- Desktop Table View (hidden on mobile) --}}
         <div class="hidden md:block overflow-x-auto">
@@ -391,6 +331,95 @@
             {{$donations->links()}}
         </div>
     </div>
+
+        @if($editingId !== null)
+    <dialog
+        wire:key="edit-donation-{{ $editingId }}"
+        wire:ignore.self
+        aria-labelledby="edit-donation-title"
+        aria-describedby="edit-donation-description"
+        class="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-emerald-100 bg-white p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+        x-data="{
+            previousOverflow: '',
+            init() {
+                this.previousOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+                this.$el.showModal();
+            },
+            destroy() {
+                this.$el.close();
+                document.body.style.overflow = this.previousOverflow;
+            }
+        }"
+        x-on:cancel.prevent="$wire.cancelEdit()"
+    >
+        <div class="flex items-start justify-between gap-4 border-b border-emerald-100 bg-emerald-50 p-4 sm:p-6">
+            <div>
+                <h3 id="edit-donation-title" class="text-lg font-bold text-emerald-800">Edit Donasi Umum</h3>
+                <p id="edit-donation-description" class="mt-1 text-sm text-slate-500">Perbarui data donasi, lalu simpan perubahan.</p>
+            </div>
+            <button type="button" wire:click="cancelEdit" aria-label="Tutup edit donasi" class="rounded-lg p-2 text-slate-500 hover:bg-emerald-100 hover:text-emerald-800">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+            <form wire:submit="saveEdit" class="space-y-4 p-4 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="edit-donaturName" class="block text-sm font-semibold text-slate-700 mb-1">Nama Donatur</label>
+                        <input id="edit-donaturName" type="text" autofocus wire:model="donaturName" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                        @error('donatur_name') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="edit-phone" class="block text-sm font-semibold text-slate-700 mb-1">Nomor WhatsApp</label>
+                        <input id="edit-phone" type="tel" wire:model="phone" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                        @error('phone') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="edit-amount" class="block text-sm font-semibold text-slate-700 mb-1">Nominal Donasi (Rp)</label>
+                        <input id="edit-amount" type="text" wire:model="amount" x-on:input.capture="
+                            const parts = $event.target.value.replace(/[^0-9,]/g, '').split(',');
+                            const whole = parts[0].replace(/^0+(?=\d)/, '');
+                            $event.target.value = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (parts.length > 1 ? ',' + parts[1].slice(0, 2) : '');
+                        " class="w-full rounded-lg border border-slate-300 px-3 py-2" inputmode="decimal" placeholder="Contoh: 1.500.000">
+                        @error('amount') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="edit-type" class="block text-sm font-semibold text-slate-700 mb-1">Kategori Donasi</label>
+                        <select id="edit-type" wire:model="type" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                            <option value="">Pilih kategori</option>
+                            <option value="wakaf_pembangunan">Wakaf Pembangunan</option>
+                            <option value="wakaf_produktif">Wakaf Produktif</option>
+                            <option value="donasi_pendidikan">Donasi Pendidikan</option>
+                        </select>
+                        @error('type') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="edit-bank" class="block text-sm font-semibold text-slate-700 mb-1">Bank</label>
+                        <select id="edit-bank" wire:model="paymentMethodId" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                            <option value="">Pilih bank</option>
+                            @foreach($paymentMethods as $paymentMethod)
+                                <option value="{{ $paymentMethod->id }}">{{ $paymentMethod->bank_name }} — {{ $paymentMethod->account_number }}</option>
+                            @endforeach
+                        </select>
+                        @error('payment_method_id') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="edit-donation-date" class="block text-sm font-semibold text-slate-700 mb-1">Tanggal Donasi</label>
+                        <input id="edit-donation-date" type="date" wire:model="donationDate" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+                        @error('donationDate') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
+                        <p class="text-xs text-slate-500 mt-1">Digunakan untuk laporan bulanan dan tahunan.</p>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" wire:model="isAnonymous"> Tampilkan sebagai anonim di laporan publik
+                </label>
+                <div class="flex flex-wrap justify-end gap-3 border-t border-slate-100 pt-4">
+                    <button type="submit" wire:loading.attr="disabled" wire:target="saveEdit" class="px-4 py-2 bg-emerald-600 text-white font-semibold rounded-lg disabled:opacity-50">Simpan Perubahan</button>
+                    <button type="button" wire:click="cancelEdit" class="px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg">Batal</button>
+                </div>
+            </form>
+    </dialog>
+        @endif
 
     {{-- Modal Bukti Transfer --}}
     @if($selectedProof)

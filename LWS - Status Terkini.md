@@ -127,3 +127,10 @@ updated: 2026-12-17
 
 - Sesuai permintaan lanjutan, form edit ditambah Tanggal Donasi. Memperbarui tanggal created_at setelah validasi Y-m-d, mempertahankan jam/menit/detik lama. Koreksi tanggal mengubah urutan tabel serta kelompok bulanan/tahunan laporan sesuai tanggal baru. Ini menggantikan batas edit tanggal pada catatan sebelumnya.
 - Verifikasi: 13 test/93 assertion pada DonationManagerEditTest dan PublicReportsTest lulus; mencakup tanggal tidak valid ditolak dan penggantian tahun/tanggal dengan waktu tetap. Pint dan diff check berhasil. Tidak ada migration; belum browser/deploy.
+
+
+## 17 Desember 2026 — Popup Edit Donasi Umum
+
+- Mengganti form edit inline di atas tabel menjadi dialog modal di tengah layar, sesuai koreksi pengguna. Native dialog dibuka dengan showModal melalui Alpine, latar redup, fokus awal nama donatur, Escape/tombol X/Batal memanggil cancelEdit, scroll halaman dikunci selama modal terbuka dan dipulihkan saat dihapus.
+- Lebar maksimal 2xl, form dua kolom pada desktop/satu kolom HP, tinggi dibatasi 90dvh dengan scroll internal. Modal tetap terbuka saat validasi gagal; field dan proses simpan tanggal/nominal/otorisasi tidak berubah.
+- Verifikasi: 7 test DonationManagerEditTest lulus, build berhasil dengan warning bundel >500 kB yang sudah ada; diff check bersih. Belum diuji interaksi visual di browser dan belum deploy. Tidak ada migration. Deploy perlu membawa aset public/build terbaru karena utility modal ditambahkan.
